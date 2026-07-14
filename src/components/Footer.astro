@@ -1,0 +1,21 @@
+---
+const year = new Date().getFullYear();
+const links = [
+  { label: 'GitHub', href: 'https://github.com/seu-usuario' },
+  { label: 'LinkedIn', href: 'https://linkedin.com/in/seu-usuario' },
+  { label: 'E-mail', href: 'mailto:seu-email@exemplo.com' },
+];
+---
+
+<footer class="border-t border-line">
+  <div class="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-10 text-sm text-muted md:flex-row md:items-center md:justify-between">
+    <p class="font-mono">© {year} · Seu Nome</p>
+    <div class="flex gap-6 font-mono">
+      {links.map((link) => (
+        <a href={link.href} target="_blank" rel="noopener noreferrer" class="hover:text-primary">
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </div>
+</footer>

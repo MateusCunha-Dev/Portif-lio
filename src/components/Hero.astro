@@ -1,0 +1,50 @@
+---
+const perfil = {
+  cargo: 'Estagiário(a) em Dados',
+  foco: ['Análise de Dados', 'Java Backend', 'Web'],
+  disponibilidade: 'Imediata',
+};
+---
+
+<section class="mx-auto flex max-w-5xl flex-col gap-10 px-6 pb-20 pt-16 md:flex-row md:items-center md:pt-24">
+  <div class="flex-1">
+    <p class="mb-3 font-mono text-sm text-primary">status: disponível para estágio</p>
+    <h1 class="font-display text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
+      Transformo dados em decisões — e código em produto.
+    </h1>
+    <p class="mt-5 max-w-md text-base text-ink/70">
+      Sou Seu Nome, estudante de [seu curso]. Trabalho com análise de dados de ponta a ponta
+      e também construo APIs em Java — aqui você encontra estudos de caso completos de ambos.
+    </p>
+    <div class="mt-8 flex gap-4">
+      <a
+        href="#projetos"
+        class="rounded-md bg-primary px-5 py-3 font-mono text-sm text-paper transition hover:opacity-90"
+      >
+        Ver projetos
+      </a>
+      <a
+        href="#contato"
+        class="rounded-md border border-line px-5 py-3 font-mono text-sm transition hover:border-primary hover:text-primary"
+      >
+        Contato
+      </a>
+    </div>
+  </div>
+
+  <!-- elemento-assinatura: painel estilo output de dados -->
+  <div class="flex-1">
+    <div class="rounded-lg border border-line bg-ink font-mono text-sm text-paper shadow-lg">
+      <div class="flex gap-2 border-b border-white/10 px-4 py-3">
+        <span class="h-3 w-3 rounded-full bg-white/20"></span>
+        <span class="h-3 w-3 rounded-full bg-white/20"></span>
+        <span class="h-3 w-3 rounded-full bg-white/20"></span>
+      </div>
+      <pre class="overflow-x-auto px-5 py-6 leading-relaxed"><code>{`{
+  "cargo_alvo": "${perfil.cargo}",
+  "foco": ${JSON.stringify(perfil.foco)},
+  "disponibilidade": "${perfil.disponibilidade}"
+}`}</code></pre>
+    </div>
+  </div>
+</section>

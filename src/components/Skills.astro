@@ -1,0 +1,32 @@
+---
+const grupos = [
+  {
+    titulo: 'Dados',
+    itens: ['Python', 'SQL', 'Pandas', 'Power BI', 'Scikit-learn', 'Excel avançado'],
+  },
+  {
+    titulo: 'Dev & Backend',
+    itens: ['Java', 'Spring Boot', 'Git/GitHub', 'HTML/CSS/JS', 'REST APIs', 'PostgreSQL'],
+  },
+];
+---
+
+<section id="skills" class="mx-auto max-w-5xl px-6 py-16">
+  <p class="font-mono text-sm text-primary">02 · skills</p>
+  <h2 class="mt-2 font-display text-2xl font-semibold md:text-3xl">O que eu uso pra construir isso</h2>
+
+  <div class="mt-8 grid gap-8 md:grid-cols-2">
+    {grupos.map((grupo) => (
+      <div class="rounded-lg border border-line p-6">
+        <h3 class="font-mono text-sm uppercase tracking-wide text-muted">{grupo.titulo}</h3>
+        <div class="mt-4 flex flex-wrap gap-2">
+          {grupo.itens.map((item) => (
+            <span class="rounded-full bg-primary-light px-3 py-1 font-mono text-xs text-primary">
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

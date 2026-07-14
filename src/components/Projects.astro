@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectCard from './ProjectCard.astro';
+
+const todosProjetos = await getCollection('projects');
+const projetos = todosProjetos.sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="projetos" class="border-t border-line bg-primary-light/40">
+  <div class="mx-auto max-w-5xl px-6 py-16">
+    <p class="font-mono text-sm text-primary">03 · projetos</p>
+    <h2 class="mt-2 font-display text-2xl font-semibold md:text-3xl">Estudos de caso</h2>
+    <p class="mt-2 max-w-xl text-sm text-ink/70">
+      Cada projeto abaixo é um estudo de caso completo: problema, solução, resultados e código no GitHub.
+    </p>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      {projetos.map((projeto) => (
+        <ProjectCard
+          slug={projeto.slug}
+          title={projeto.data.title}
+          summary={projeto.data.summary}
+          category={projeto.data.category}
+          stack={projeto.data.stack}
+          coverImage={projeto.data.coverImage}
+          githubUrl={projeto.data.githubUrl}
+        />
+      ))}
+    </div>
+  </div>
+</section>

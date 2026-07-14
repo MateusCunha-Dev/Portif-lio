@@ -1,0 +1,24 @@
+---
+const canais = [
+  { label: 'E-mail', valor: 'seu-email@exemplo.com', href: 'mailto:seu-email@exemplo.com' },
+  { label: 'LinkedIn', valor: '/in/seu-usuario', href: 'https://linkedin.com/in/seu-usuario' },
+  { label: 'GitHub', valor: '/seu-usuario', href: 'https://github.com/seu-usuario' },
+];
+---
+
+<section id="contato" class="mx-auto max-w-5xl px-6 py-20">
+  <p class="font-mono text-sm text-primary">04 · contato</p>
+  <h2 class="mt-2 font-display text-2xl font-semibold md:text-3xl">Vamos conversar</h2>
+  <p class="mt-2 max-w-md text-sm text-ink/70">
+    Aberto(a) a oportunidades de estágio em Dados. Resposta rápida por qualquer um dos canais abaixo.
+  </p>
+
+  <div class="mt-8 flex flex-col gap-3 font-mono text-sm md:flex-row md:gap-8">
+    {canais.map((canal) => (
+      <a href={canal.href} target="_blank" rel="noopener noreferrer" class="group flex items-baseline gap-2">
+        <span class="text-muted">{canal.label}</span>
+        <span class="text-ink group-hover:text-primary">{canal.valor}</span>
+      </a>
+    ))}
+  </div>
+</section>

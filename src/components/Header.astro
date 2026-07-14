@@ -1,0 +1,32 @@
+---
+const navItems = [
+  { label: 'Sobre', href: '#sobre' },
+  { label: 'Projetos', href: '#projetos' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Contato', href: '#contato' },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur">
+  <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+    <a href="/" class="font-display text-lg font-semibold tracking-tight">
+      seu.nome<span class="text-primary">/</span>dados
+    </a>
+
+    <nav class="hidden gap-8 font-mono text-sm md:flex">
+      {navItems.map((item) => (
+        <a href={item.href} class="text-ink/80 transition hover:text-primary">
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <a
+      href="/cv.pdf"
+      download
+      class="rounded-md bg-ink px-4 py-2 font-mono text-xs text-paper transition hover:bg-primary"
+    >
+      Baixar CV
+    </a>
+  </div>
+</header>

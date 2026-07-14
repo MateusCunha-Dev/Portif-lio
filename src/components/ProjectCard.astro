@@ -1,0 +1,44 @@
+---
+interface Props {
+  slug: string;
+  title: string;
+  summary: string;
+  category: string;
+  stack: string[];
+  coverImage: string;
+  githubUrl: string;
+}
+
+const { slug, title, summary, category, stack, coverImage, githubUrl } = Astro.props;
+---
+
+<article class="group flex flex-col overflow-hidden rounded-lg border border-line transition hover:border-primary hover:shadow-md">
+  <a href={`/projetos/${slug}`} class="block">
+    <img
+      src={coverImage}
+      alt={`Capa do projeto ${title}`}
+      class="h-44 w-full object-cover"
+      loading="lazy"
+    />
+  </a>
+  <div class="flex flex-1 flex-col p-5">
+    <span class="font-mono text-xs uppercase tracking-wide text-primary">{category}</span>
+    <h3 class="mt-2 font-display text-lg font-semibold">
+      <a href={`/projetos/${slug}`} class="hover:text-primary">{title}</a>
+    </h3>
+    <p class="mt-2 flex-1 text-sm text-ink/70">{summary}</p>
+
+    <div class="mt-4 flex flex-wrap gap-1.5">
+      {stack.map((tech) => (
+        <span class="rounded bg-ink/5 px-2 py-0.5 font-mono text-[11px] text-ink/70">{tech}</span>
+      ))}
+    </div>
+
+    <div class="mt-5 flex items-center gap-4 font-mono text-sm">
+      <a href={`/projetos/${slug}`} class="text-accent hover:underline">Ver estudo de caso →</a>
+      <a href={githubUrl} target="_blank" rel="noopener noreferrer" class="text-muted hover:text-ink">
+        GitHub
+      </a>
+    </div>
+  </div>
+</article>
